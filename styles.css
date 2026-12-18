@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#7ec8f2;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#canvas-container{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#canvas-container canvas{display:block;touch-action:none}
+#labels-container{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.building-label{position:absolute;transform:translate(-50%,-100%);pointer-events:none;display:flex;align-items:center;gap:4px;padding:2px 7px;border-radius:9999px;font-size:11px;font-weight:700;color:#fff;background:rgba(15,23,42,.78);border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.28);transition:background .15s,opacity .2s;white-space:nowrap}
+.building-label.active{background:rgba(234,88,12,.95);border-color:#fff;z-index:50}
+.building-label .dot{width:8px;height:8px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.6)}
+.glass{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.68);box-shadow:0 10px 30px rgba(15,23,42,.14)}
+.custom-scroll{touch-action:pan-y;overscroll-behavior:contain}
+.custom-scroll::-webkit-scrollbar{width:5px}
+.custom-scroll::-webkit-scrollbar-thumb{background:rgba(100,116,139,.35);border-radius:9999px}
+#sidebar{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+#sidebar.collapsed{transform:translateX(-110%)}
+@keyframes fadeUp{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.animate-fade-up{animation:fadeUp .28s cubic-bezier(.22,1,.36,1) forwards}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60;transition:opacity .22s ease}
+#legend-list{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+body.in-room #sidebar,body.in-room #open-sidebar-btn,body.in-room #info-card,body.in-room #btn-route,body.in-room #btn-labels,body.in-room #btn-reset{display:none!important}
+body.in-room #btn-exit-room,body.in-room #room-hud{display:block!important}
+button{-webkit-tap-highlight-color:transparent}
